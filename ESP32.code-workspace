@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../../../Desktop/C++_Workspace/ESP32"
+		},
+		{
+			"name": "LCD Screen",
+			"path": "../LCD Screen"
+		},
+		{
+			"name": "DHT Web Server",
+			"path": "."
+		}
+	],
+	"settings": {}
+}

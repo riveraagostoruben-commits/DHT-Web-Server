@@ -13,13 +13,15 @@ DHT dht(13, DHT11);
 
 float readDHTTemperature() {
   float t = dht.readTemperature();
+
   if (isnan(t)) {    
     Serial.println("Failed to read from DHT sensor!");
     return -1;
   }
   else {
-    Serial.println(t);
-    return t;
+    float tempinF = dht.convertCtoF(t);
+    Serial.println(tempinF);
+    return tempinF;
   }
 }
 
@@ -54,7 +56,13 @@ p { font-size: 3.0rem; }\
 </style>\
 </head>\
 <body>\
-<h2>ESP32 DHT Server!</h2>\
+<h2>ESP32 DHT Server</h2>\
+<p>\
+<i class='fas fa-thermometer-half' style='color:#ca3517;'></i>\
+<span class='dht-labels'>Temperature</span>\
+<span>%.2f</span>\
+<sup class='units'>&deg;F</sup>\
+</p>\
 <p>\
 <i class='fas fa-thermometer-half' style='color:#ca3517;'></i>\
 <span class='dht-labels'>Temperature</span>\
