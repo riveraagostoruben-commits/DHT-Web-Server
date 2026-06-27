@@ -11,7 +11,7 @@ const char *password = "MariaD1951";
 WebServer server(80);
 DHT dht(13, DHT11);
 
-float readDHTTemperature() {
+float readDHTTemperatureF() {
   float t = dht.readTemperature();
 
   if (isnan(t)) {    
@@ -22,6 +22,18 @@ float readDHTTemperature() {
     float tempinF = dht.convertCtoF(t);
     Serial.println(tempinF);
     return tempinF;
+  }
+}
+float readDHTTemperatureC() {
+  float t = dht.readTemperature();
+
+  if (isnan(t)) {    
+    Serial.println("Failed to read from DHT sensor!");
+    return -1;
+  }
+  else {
+    Serial.println(t);
+    return t;
   }
 }
 
@@ -77,7 +89,7 @@ p { font-size: 3.0rem; }\
 </p>\
 </body>\
 </html>",
-           readDHTTemperature(), readDHTHumidity()
+           readDHTTemperatureF(),readDHTTemperatureC(), readDHTHumidity()
           );
   server.send(200, "text/html", msg);
 }
